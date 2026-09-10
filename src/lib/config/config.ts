@@ -12,6 +12,7 @@ interface Config {
     verticalResizeStep: number;
     offScreenOpacity: number;
     untileOnDrag: boolean;
+    floatAllOnStartup: boolean;
     cursorFollowsFocus: boolean;
     stackColumnsByDefault: boolean;
     resizeNeighborColumn: boolean;

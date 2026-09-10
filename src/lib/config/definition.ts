@@ -204,4 +204,9 @@ const configDef = [
         type: "String",
         default: ".*",
     },
+    {
+        name: "floatAllOnStartup",
+        type: "Bool",
+        default: false,
+    },
 ];

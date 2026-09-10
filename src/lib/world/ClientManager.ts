@@ -2,6 +2,7 @@ class ClientManager {
     private readonly config: ClientManager.Config;
     private readonly clientMap: Map<KwinClient, ClientWrapper>;
     private lastFocusedClient: KwinClient|null;
+    private floatAll: boolean;
     private readonly windowRuleEnforcer: WindowRuleEnforcer;
 
     constructor(
@@ -16,6 +17,7 @@ class ClientManager {
         this.pinManager = pinManager;
         this.clientMap = new Map();
         this.lastFocusedClient = null;
+        this.floatAll = config.floatAllOnStartup;
 
         let parsedWindowRules: WindowRule[] = [];
         try {
@@ -35,6 +37,7 @@ class ClientManager {
         if (kwinClient.dock) {
             constructState = () => new ClientState.Docked(this.world, kwinClient);
         } else if (
+            !this.floatAll &&
             Clients.canTileEver(kwinClient) &&
             this.windowRuleEnforcer.shouldTile(kwinClient) &&
             (desktop = this.desktopManager.getDesktopForClient(kwinClient)) !== undefined
@@ -96,6 +99,11 @@ class ClientManager {
     }
 
     public tileClient(client: ClientWrapper, grid: Grid) {
+        if (this.floatAll) {
+            // float-all mode: window rules and un-minimizing must not pull windows back into the grid
+            this.floatClient(client);
+            return;
+        }
         if (client.stateManager.getState() instanceof ClientState.Tiled) {
             return;
         }
@@ -171,6 +179,20 @@ class ClientManager {
             client.stateManager.setState(() => new ClientState.Tiled(this.world, client, desktop.grid), FocusPassing.Type.None);
         } else if (clientState instanceof ClientState.Tiled) {
             client.stateManager.setState(() => new ClientState.Floating(this.world, client, this.config, true), FocusPassing.Type.None);
+        }
+    }
+
+    public toggleFloatAll() {
+        this.floatAll = !this.floatAll;
+        for (const client of Array.from(this.clientMap.values())) {
+            const state = client.stateManager.getState();
+            if (this.floatAll) {
+                if (state instanceof ClientState.Tiled) {
+                    this.floatClient(client);
+                }
+            } else if (state instanceof ClientState.Floating) {
+                this.toggleFloatingClient(client.kwinClient);
+            }
         }
     }
 

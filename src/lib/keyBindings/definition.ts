@@ -7,6 +7,12 @@ function getKeyBindings(world: World, actions: Actions): KeyBinding[] {
             action: () => world.do(actions.windowToggleFloating),
         },
         {
+            name: "window-toggle-floating-all",
+            description: "Toggle floating for all windows",
+            defaultKeySequence: "Meta+G",
+            action: () => world.do(actions.windowToggleFloatAll),
+        },
+        {
             name: "focus-left",
             description: "Move focus left",
             defaultKeySequence: "Meta+A",
