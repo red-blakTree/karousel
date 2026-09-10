@@ -1,87 +1,92 @@
 # Karousel
-Scrollable tiling Kwin script. Works especially well with ultrawide screens.
-Use with [this](https://github.com/peterfajdiga/kwin4_effect_geometry_change) for animations.
+可滚动的平铺（tiling）KWin 脚本。在带鱼屏等超宽屏幕上尤其好用。
+配合[这个几何变化动画特效](https://github.com/peterfajdiga/kwin4_effect_geometry_change)可以让窗口变化带上过渡动画。
 
 https://github.com/peterfajdiga/karousel/assets/22796326/2ab62d18-09c7-45f9-8fda-e5e36b8d7a02
 
-A scrollable tiling window manager tiles windows, but it does not maximize their widths. Instead, it leaves the width of windows to the user's control.
-Windows are automatically centered when possible. And when running out of width, windows can be scrolled through horizontally.
+可滚动的平铺窗口管理器会平铺窗口，但不会把窗口宽度撑满，而是把宽度交给用户自己控制。
+在宽度允许时，窗口会自动居中；宽度不够时，可以横向滚动浏览。
 
-Similar window managers include [PaperWM](https://github.com/paperwm/PaperWM),
-[Niri](https://github.com/YaLTeR/niri), and
-[Cardboard](https://gitlab.com/cardboardwm/cardboard).
+类似的窗口管理器还有 [PaperWM](https://github.com/paperwm/PaperWM)、
+[Niri](https://github.com/YaLTeR/niri)，以及
+[Cardboard](https://gitlab.com/cardboardwm/cardboard)。
 
-## Dependencies
-Karousel requires the following QML modules:
+## 依赖
+
+Karousel 需要以下 QML 模块：
 - QtQuick 6.0
 - org.kde.kwin 3.0
 - org.kde.notification 1.0
 
-## Limitations
-- Doesn't support multiple screens
-- Doesn't support windows on all desktops
-- Doesn't support windows on multiple activities
+## 已知限制
 
-## Installation
-First install the _org.kde.notification_ QML module (_qml-module-org-kde-notifications_ package on Ubuntu).
+- 不支持多屏幕
+- 不支持位于「所有桌面」的窗口
+- 不支持同时位于多个活动的窗口
 
-Then download the [latest release](https://github.com/peterfajdiga/karousel/releases/latest) and extract it into _~/.local/share/kwin/scripts/_.
+## 安装
 
-Or clone the repo and run `make install` (requires npm, node, and tsc).
+先安装 _org.kde.notification_ QML 模块（Ubuntu 上是 _qml-module-org-kde-notifications_ 包）。
 
-## Key bindings
-The key bindings can be configured in KDE System Settings among KWin's own keyboard shortcuts.
-Here's the default ones:
-| Shortcut                 | Action                                                                                                                         |
-| ---                      | ---                                                                                                                            |
-| Meta+Space               | Toggle floating                                                                                                                |
-| Meta+G                   | Toggle floating for all windows                                                                                                |
-| Meta+A                   | Move focus left                                                                                                                |
-| Meta+D                   | Move focus right (Clashes with default KDE shortcuts, may require manual remapping)                                            |
-| Meta+W                   | Move focus up (Clashes with default KDE shortcuts, may require manual remapping)                                               |
-| Meta+S                   | Move focus down (Clashes with default KDE shortcuts, may require manual remapping)                                             |
-| (unassigned)             | Move focus to the next window in grid                                                                                          |
-| (unassigned)             | Move focus to the previous window in grid                                                                                      |
-| Meta+Home                | Move focus to start                                                                                                            |
-| Meta+End                 | Move focus to end                                                                                                              |
-| Meta+Shift+A             | Move window left (Moves window out of and into columns)                                                                        |
-| Meta+Shift+D             | Move window right (Moves window out of and into columns)                                                                       |
-| Meta+Shift+W             | Move window up                                                                                                                 |
-| Meta+Shift+S             | Move window down                                                                                                               |
-| (unassigned)             | Move window to the next position in grid                                                                                       |
-| (unassigned)             | Move window to the previous position in grid                                                                                   |
-| Meta+Shift+Home          | Move window to start                                                                                                           |
-| Meta+Shift+End           | Move window to end                                                                                                             |
-| (unassigned)             | Increase window height upwards                                                                                                 |
-| (unassigned)             | Increase window height downwards                                                                                               |
-| Meta+X                   | Toggle stacked layout for focused column (Only the active window visible)                                                      |
-| Meta+Ctrl+Shift+A        | Move column left                                                                                                               |
-| Meta+Ctrl+Shift+D        | Move column right                                                                                                              |
-| Meta+Ctrl+Shift+Home     | Move column to start                                                                                                           |
-| Meta+Ctrl+Shift+End      | Move column to end                                                                                                             |
-| (unassigned)             | Move column to the next desktop                                                                                                |
-| (unassigned)             | Move column to the previous desktop                                                                                            |
-| Meta+Ctrl++              | Increase column width                                                                                                          |
-| Meta+Ctrl+-              | Decrease column width                                                                                                          |
-| (unassigned)             | Increase column width to maximum                                                                                               |
-| (unassigned)             | Decrease column width to minimum                                                                                               |
-| Meta+R                   | Cycle through preset column widths                                                                                             |
-| Meta+Shift+R             | Cycle through preset column widths in reverse                                                                                  |
-| Meta+Ctrl+X              | Equalize widths of visible columns                                                                                             |
-| Meta+Ctrl+A              | Squeeze left column onto the screen (Clashes with default KDE shortcuts, may require manual remapping)                         |
-| Meta+Ctrl+D              | Squeeze right column onto the screen                                                                                           |
-| Meta+Alt+Return          | Center focused window (Scrolls so that the focused window is centered in the screen)                                           |
-| Meta+Alt+A               | Scroll one column to the left                                                                                                  |
-| Meta+Alt+D               | Scroll one column to the right                                                                                                 |
-| Meta+Alt+PgUp            | Scroll left                                                                                                                    |
-| Meta+Alt+PgDown          | Scroll right                                                                                                                   |
-| Meta+Alt+Home            | Scroll to start                                                                                                                |
-| Meta+Alt+End             | Scroll to end                                                                                                                  |
-| Meta+Ctrl+Return         | Move Karousel grid to the current screen                                                                                       |
-| (unassigned)             | Move this and all following columns to the next desktop                                                                        |
-| (unassigned)             | Move this and all following columns to the previous desktop                                                                    |
-| Meta+[N]                 | Move focus to column N (Clashes with default KDE shortcuts, may require manual remapping)                                      |
-| Meta+Shift+[N]           | Move window to column N (Requires manual remapping according to your keyboard layout, e.g. Meta+Shift+1 -> Meta+!)             |
-| Meta+Ctrl+Shift+[N]      | Move column to position N (Requires manual remapping according to your keyboard layout, e.g. Meta+Ctrl+Shift+1 -> Meta+Ctrl+!) |
-| Meta+Ctrl+Shift+F[N]     | Move column to desktop N                                                                                                       |
-| Meta+Ctrl+Shift+Alt+F[N] | Move this and all following columns to desktop N                                                                               |
+然后下载[最新版本](https://github.com/peterfajdiga/karousel/releases/latest)，解压到 _~/.local/share/kwin/scripts/_ 目录。
+
+或者克隆本仓库后运行 `make install`（需要 node 和 pnpm）。
+
+## 快捷键
+
+快捷键可以和 KWin 自身的快捷键一起在 KDE 系统设置里配置。
+以下是默认快捷键：
+
+| 快捷键                      | 操作                                                                |
+| ---                      | ---                                                               |
+| Meta+Space               | 切换浮动                                                              |
+| Meta+G                   | 切换所有窗口浮动                                                          |
+| Meta+A                   | 焦点左移                                                              |
+| Meta+D                   | 焦点右移 (与 KDE 默认快捷键冲突，可能需要手动重新绑定)                                   |
+| Meta+W                   | 焦点上移 (与 KDE 默认快捷键冲突，可能需要手动重新绑定)                                   |
+| Meta+S                   | 焦点下移 (与 KDE 默认快捷键冲突，可能需要手动重新绑定)                                   |
+| （未分配）                    | 焦点移到网格中的下一个窗口                                                     |
+| （未分配）                    | 焦点移到网格中的上一个窗口                                                     |
+| Meta+Home                | 焦点移到开头                                                            |
+| Meta+End                 | 焦点移到末尾                                                            |
+| Meta+Shift+A             | 窗口左移 (会把窗口移出或移入列)                                                 |
+| Meta+Shift+D             | 窗口右移 (会把窗口移出或移入列)                                                 |
+| Meta+Shift+W             | 窗口上移                                                              |
+| Meta+Shift+S             | 窗口下移                                                              |
+| （未分配）                    | 把窗口移到网格中的下一个位置                                                    |
+| （未分配）                    | 把窗口移到网格中的上一个位置                                                    |
+| Meta+Shift+Home          | 把窗口移到开头                                                           |
+| Meta+Shift+End           | 把窗口移到末尾                                                           |
+| （未分配）                    | 向上增大窗口高度                                                          |
+| （未分配）                    | 向下增大窗口高度                                                          |
+| Meta+X                   | 切换聚焦列的堆叠布局 (只显示活动窗口)                                              |
+| Meta+Ctrl+Shift+A        | 列左移                                                               |
+| Meta+Ctrl+Shift+D        | 列右移                                                               |
+| Meta+Ctrl+Shift+Home     | 把列移到开头                                                            |
+| Meta+Ctrl+Shift+End      | 把列移到末尾                                                            |
+| （未分配）                    | 把列移到下一个桌面                                                         |
+| （未分配）                    | 把列移到上一个桌面                                                         |
+| Meta+Ctrl++              | 增大列宽                                                              |
+| Meta+Ctrl+-              | 减小列宽                                                              |
+| （未分配）                    | 把列宽增至最大                                                           |
+| （未分配）                    | 把列宽减到最小                                                           |
+| Meta+R                   | 循环切换预设列宽                                                          |
+| Meta+Shift+R             | 反向循环切换预设列宽                                                        |
+| Meta+Ctrl+X              | 均分可见列的宽度                                                          |
+| Meta+Ctrl+A              | 把左侧的列挤进屏幕 (与 KDE 默认快捷键冲突，可能需要手动重新绑定)                              |
+| Meta+Ctrl+D              | 把右侧的列挤进屏幕                                                         |
+| Meta+Alt+Return          | 使聚焦窗口居中 (滚动到让聚焦窗口位于屏幕中央)                                          |
+| Meta+Alt+A               | 向左滚动一列                                                            |
+| Meta+Alt+D               | 向右滚动一列                                                            |
+| Meta+Alt+PgUp            | 向左滚动                                                              |
+| Meta+Alt+PgDown          | 向右滚动                                                              |
+| Meta+Alt+Home            | 滚动到开头                                                             |
+| Meta+Alt+End             | 滚动到末尾                                                             |
+| Meta+Ctrl+Return         | 把 Karousel 网格移到当前屏幕                                               |
+| （未分配）                    | 把当前列及其后所有列移到下一个桌面                                                 |
+| （未分配）                    | 把当前列及其后所有列移到上一个桌面                                                 |
+| Meta+[N]                 | 焦点移到第 N 列 (与 KDE 默认快捷键冲突，可能需要手动重新绑定)                              |
+| Meta+Shift+[N]           | 把窗口移到第 N 列 (需要根据你的键盘布局手动重新绑定，例如 Meta+Shift+1 → Meta+!)            |
+| Meta+Ctrl+Shift+[N]      | 把列移到第 N 个位置 (需要根据你的键盘布局手动重新绑定，例如 Meta+Ctrl+Shift+1 → Meta+Ctrl+!) |
+| Meta+Ctrl+Shift+F[N]     | 把列移到第 N 个桌面                                                       |
+| Meta+Ctrl+Shift+Alt+F[N] | 把当前列及其后所有列移到第 N 个桌面                                               |

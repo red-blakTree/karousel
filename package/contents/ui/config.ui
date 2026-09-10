@@ -13,7 +13,7 @@
                 <widget class="QTabWidget" name="tabContainer">
                     <widget class="QWidget" name="tab_behavior">
                         <attribute name="title">
-                            <string>Behavior</string>
+                            <string>行为</string>
                         </attribute>
                         <layout class="QVBoxLayout">
                             <item>
@@ -25,64 +25,64 @@
                                         <item>
                                             <widget class="QCheckBox" name="kcfg_untileOnDrag">
                                                 <property name="text">
-                                                    <string>Un-tile windows by dragging them</string>
+                                                    <string>拖动窗口时取消平铺</string>
                                                 </property>
                                             </widget>
                                         </item>
                                         <item>
                                             <widget class="QCheckBox" name="kcfg_floatAllOnStartup">
                                                 <property name="text">
-                                                    <string>Start with all windows floating</string>
+                                                    <string>启动时所有窗口浮动</string>
                                                 </property>
                                                 <property name="toolTip">
-                                                    <string>Start in the same mode as the "Toggle floating for all windows" shortcut (Meta+G)</string>
+                                                    <string>启动时进入「切换所有窗口浮动」(Meta+G) 快捷键所切换的模式</string>
                                                 </property>
                                             </widget>
                                         </item>
                                         <item>
                                             <widget class="QCheckBox" name="kcfg_cursorFollowsFocus">
                                                 <property name="text">
-                                                    <string>Cursor follows focus (experimental)</string>
+                                                    <string>光标跟随焦点（实验性）</string>
                                                 </property>
                                                 <property name="toolTip">
-                                                    <string>When a window gains focus, move the cursor to it</string>
+                                                    <string>窗口获得焦点时，把光标移到该窗口</string>
                                                 </property>
                                             </widget>
                                         </item>
                                         <item>
                                             <widget class="QCheckBox" name="kcfg_stackColumnsByDefault">
                                                 <property name="text">
-                                                    <string>Stack columns by default</string>
+                                                    <string>默认堆叠列</string>
                                                 </property>
                                                 <property name="toolTip">
-                                                    <string>New columns start in stacked mode (only the active window visible)</string>
+                                                    <string>新建的列默认使用堆叠布局（只显示活动窗口）</string>
                                                 </property>
                                             </widget>
                                         </item>
                                         <item>
                                             <widget class="QCheckBox" name="kcfg_resizeNeighborColumn">
                                                 <property name="text">
-                                                    <string>Resize neighbor column on edge resize</string>
+                                                    <string>拖动边缘时同时调整相邻列</string>
                                                 </property>
                                                 <property name="toolTip">
-                                                    <string>When resizing a column by dragging its edge, also inversely resize the column on the other side of the edge</string>
+                                                    <string>拖动列边缘调整宽度时，同时反向调整边缘另一侧的列</string>
                                                 </property>
                                             </widget>
                                         </item>
                                         <item>
                                             <widget class="QCheckBox" name="kcfg_reMaximize">
                                                 <property name="text">
-                                                    <string>Re-maximize tiled windows</string>
+                                                    <string>重新最大化平铺窗口</string>
                                                 </property>
                                                 <property name="toolTip">
-                                                    <string>Restore maximized and full-screen states of tiled windows on focus</string>
+                                                    <string>窗口获得焦点时，恢复其之前的最大化和全屏状态</string>
                                                 </property>
                                             </widget>
                                         </item>
                                         <item>
                                             <widget class="QCheckBox" name="kcfg_skipSwitcher">
                                                 <property name="text">
-                                                    <string>Tiled windows skip switcher</string>
+                                                    <string>平铺窗口跳过任务切换器</string>
                                                 </property>
                                             </widget>
                                         </item>
@@ -93,27 +93,27 @@
                             <item>
                                 <widget class="QGroupBox">
                                     <property name="title">
-                                        <string>Scrolling mode</string>
+                                        <string>滚动模式</string>
                                     </property>
                                     <layout class="QVBoxLayout">
                                         <item>
                                             <widget class="QRadioButton" name="kcfg_scrollingLazy">
                                                 <property name="text">
-                                                    <string>Only scroll as necessary</string>
+                                                    <string>仅在需要时滚动</string>
                                                 </property>
                                             </widget>
                                         </item>
                                         <item>
                                             <widget class="QRadioButton" name="kcfg_scrollingCentered">
                                                 <property name="text">
-                                                    <string>Center focused column</string>
+                                                    <string>聚焦列居中</string>
                                                 </property>
                                             </widget>
                                         </item>
                                         <item>
                                             <widget class="QRadioButton" name="kcfg_scrollingGrouped">
                                                 <property name="text">
-                                                    <string>Center visible columns</string>
+                                                    <string>可见列居中</string>
                                                 </property>
                                             </widget>
                                         </item>
@@ -124,17 +124,17 @@
                             <item>
                                 <widget class="QGroupBox">
                                     <property name="title">
-                                        <string>Touchpad scrolling (Wayland only)</string>
+                                        <string>触摸板滚动（仅 Wayland）</string>
                                     </property>
                                     <layout class="QVBoxLayout">
                                         <item>
                                             <widget class="QCheckBox" name="kcfg_gestureScroll">
                                                 <property name="text">
-                                                    <string>Enable scrolling with touchpad gestures
-(please don't forget to disable KDE's workspace switching gestures)</string>
+                                                    <string>启用触摸板手势滚动
+（请记得先关闭 KDE 自带的工作区切换手势）</string>
                                                 </property>
                                                 <property name="toolTip">
-                                                    <string>Scroll with a three-finger horizontal swipe gesture</string>
+                                                    <string>用三指水平滑动手势滚动</string>
                                                 </property>
                                             </widget>
                                         </item>
@@ -142,7 +142,7 @@
                                         <item>
                                             <widget class="QCheckBox" name="kcfg_gestureScrollInvert">
                                                 <property name="text">
-                                                    <string>Invert scroll direction (Natural scrolling)</string>
+                                                    <string>反转滚动方向（自然滚动）</string>
                                                 </property>
                                             </widget>
                                         </item>
@@ -153,27 +153,27 @@
                             <item>
                                 <widget class="QGroupBox">
                                     <property name="title">
-                                        <string>Layering mode</string>
+                                        <string>层级模式</string>
                                     </property>
                                     <layout class="QVBoxLayout">
                                         <item>
                                             <widget class="QRadioButton" name="kcfg_tiledKeepBelow">
                                                 <property name="text">
-                                                    <string>Set "Keep Below" for tiled windows</string>
+                                                    <string>为平铺窗口设置「保持在下方」</string>
                                                 </property>
                                             </widget>
                                         </item>
                                         <item>
                                             <widget class="QRadioButton" name="kcfg_floatingKeepAbove">
                                                 <property name="text">
-                                                    <string>Set "Keep Above" for floating windows</string>
+                                                    <string>为浮动窗口设置「保持在上方」</string>
                                                 </property>
                                             </widget>
                                         </item>
                                         <item>
                                             <widget class="QRadioButton" name="kcfg_noLayering">
                                                 <property name="text">
-                                                    <string>No layering</string>
+                                                    <string>不设置层级</string>
                                                 </property>
                                             </widget>
                                         </item>
@@ -199,13 +199,13 @@
 
                     <widget class="QWidget" name="tab_parameters">
                         <attribute name="title">
-                            <string>Parameters</string>
+                            <string>参数</string>
                         </attribute>
                         <layout class="QFormLayout">
                             <item row="0" column="0">
                                 <widget class="QLabel" name="label_gapsOuterTop">
                                     <property name="text">
-                                        <string>Top margin:</string>
+                                        <string>上边距：</string>
                                     </property>
                                 </widget>
                             </item>
@@ -226,7 +226,7 @@
                             <item row="1" column="0">
                                 <widget class="QLabel" name="label_gapsOuterBottom">
                                     <property name="text">
-                                        <string>Bottom margin:</string>
+                                        <string>下边距：</string>
                                     </property>
                                 </widget>
                             </item>
@@ -247,7 +247,7 @@
                             <item row="2" column="0">
                                 <widget class="QLabel" name="label_gapsOuterLeft">
                                     <property name="text">
-                                        <string>Left margin:</string>
+                                        <string>左边距：</string>
                                     </property>
                                 </widget>
                             </item>
@@ -268,7 +268,7 @@
                             <item row="3" column="0">
                                 <widget class="QLabel" name="label_gapsOuterRight">
                                     <property name="text">
-                                        <string>Right margin:</string>
+                                        <string>右边距：</string>
                                     </property>
                                 </widget>
                             </item>
@@ -289,7 +289,7 @@
                             <item row="4" column="0">
                                 <widget class="QLabel" name="label_gapsInnerHorizontal">
                                     <property name="text">
-                                        <string>Horizontal gaps between windows:</string>
+                                        <string>窗口之间的水平间距：</string>
                                     </property>
                                 </widget>
                             </item>
@@ -310,7 +310,7 @@
                             <item row="5" column="0">
                                 <widget class="QLabel" name="label_gapsInnerVertical">
                                     <property name="text">
-                                        <string>Vertical gaps between windows:</string>
+                                        <string>窗口之间的垂直间距：</string>
                                     </property>
                                 </widget>
                             </item>
@@ -331,7 +331,7 @@
                             <item row="6" column="0">
                                 <widget class="QLabel" name="label_stackOffsetX">
                                     <property name="text">
-                                        <string>Horizontal offset for stacked columns:</string>
+                                        <string>堆叠列的水平偏移：</string>
                                     </property>
                                 </widget>
                             </item>
@@ -352,7 +352,7 @@
                             <item row="7" column="0">
                                 <widget class="QLabel" name="label_stackOffsetY">
                                     <property name="text">
-                                        <string>Vertical offset for stacked columns:</string>
+                                        <string>堆叠列的垂直偏移：</string>
                                     </property>
                                 </widget>
                             </item>
@@ -373,7 +373,7 @@
                             <item row="8" column="0">
                                 <widget class="QLabel" name="label_manualScrollStep">
                                     <property name="text">
-                                        <string>Manual scroll step size:</string>
+                                        <string>手动滚动步长：</string>
                                     </property>
                                 </widget>
                             </item>
@@ -394,10 +394,10 @@
                             <item row="9" column="0">
                                 <widget class="QLabel" name="label_gestureScrollStep">
                                     <property name="text">
-                                        <string>Touchpad gesture scrolling speed:</string>
+                                        <string>触摸板手势滚动速度：</string>
                                     </property>
                                     <property name="toolTip">
-                                        <string>The amount to scroll per edge-to-edge gesture</string>
+                                        <string>每次从一端滑到另一端滚动的距离</string>
                                     </property>
                                 </widget>
                             </item>
@@ -424,17 +424,17 @@
                             <item row="10" column="0">
                                 <widget class="QLabel" name="label_presetWidths">
                                     <property name="text">
-                                        <string>Preset widths:</string>
+                                        <string>预设宽度：</string>
                                     </property>
                                     <property name="toolTip">
-                                        <string>Widths used for cycling through widths</string>
+                                        <string>循环切换列宽时使用的宽度</string>
                                     </property>
                                 </widget>
                             </item>
                             <item row="10" column="1">
                                 <widget class="QLineEdit" name="kcfg_presetWidths">
                                     <property name="toolTip">
-                                        <string>Comma-separated list of widths. Supported units: "px" and "%".</string>
+                                        <string>用逗号分隔的宽度列表。支持的单位："px" 和 "%"。</string>
                                     </property>
                                 </widget>
                             </item>
@@ -442,10 +442,10 @@
                             <item row="11" column="0">
                                 <widget class="QLabel" name="label_verticalResizeStep">
                                     <property name="text">
-                                        <string>Vertical resize step size:</string>
+                                        <string>垂直调整步长：</string>
                                     </property>
                                     <property name="toolTip">
-                                        <string>Step size when increasing/decreasing window height</string>
+                                        <string>增减窗口高度时的步长</string>
                                     </property>
                                 </widget>
                             </item>
@@ -469,7 +469,7 @@
                             <item row="12" column="0">
                                 <widget class="QLabel" name="label_offScreenOpacity">
                                     <property name="text">
-                                        <string>Obscured window opacity:</string>
+                                        <string>被遮挡窗口的不透明度：</string>
                                     </property>
                                 </widget>
                             </item>
@@ -492,7 +492,7 @@
 
                     <widget class="QWidget" name="tab_windowRules">
                         <attribute name="title">
-                            <string>Window Rules</string>
+                            <string>窗口规则</string>
                         </attribute>
                         <layout class="QVBoxLayout">
                             <item>
@@ -500,7 +500,7 @@
                                     <item>
                                         <widget class="QLabel" name="label_desktops">
                                             <property name="text">
-                                                <string>Tiled desktops:</string>
+                                                <string>参与平铺的桌面：</string>
                                             </property>
                                             <property name="wordWrap">
                                                 <bool>true</bool>
@@ -510,7 +510,7 @@
                                     <item>
                                         <widget class="QLineEdit" name="kcfg_tiledDesktops">
                                             <property name="toolTip">
-                                                <string>Regex string to match desktops by desktop name"</string>
+                                                <string>用于按桌面名称匹配桌面的正则表达式</string>
                                             </property>
                                         </widget>
                                     </item>
@@ -536,7 +536,7 @@
          <item>
             <widget class="QLabel" name="label">
                 <property name="text">
-                    <string>Karousel script needs to be restarted for changes to take effect.</string>
+                    <string>修改需要重启 Karousel 脚本才会生效。</string>
                 </property>
             </widget>
         </item>

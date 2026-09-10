@@ -59,7 +59,7 @@ const empty: any = {};
 const keyBindings: DocsKeyBinding[] = Array.prototype.concat(
     getKeyBindings(empty, empty).map(binding => ({
         description: formatDescription(binding),
-        keySequence: binding.defaultKeySequence || "(unassigned)",
+        keySequence: binding.defaultKeySequence || "（未分配）",
     })),
     getNumKeyBindings(empty, empty).map(binding => ({
         description: formatDescription(binding),

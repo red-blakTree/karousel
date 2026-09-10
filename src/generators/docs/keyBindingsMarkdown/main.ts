@@ -1,11 +1,11 @@
 const colLeft = [
-    "Shortcut",
+    "快捷键",
     "---",
     ...keyBindings.map(binding => binding.keySequence),
 ];
 
 const colRight = [
-    "Action",
+    "操作",
     "---",
     ...keyBindings.map(binding => binding.description),
 ];

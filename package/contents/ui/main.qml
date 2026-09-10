@@ -21,7 +21,7 @@ Item {
         componentName: "plasma_workspace"
         eventId: "notification"
         title: "Karousel"
-        text: "Your Tiled Desktops regex is malformed, please review your Karousel configuration"
+        text: "「参与平铺的桌面」正则表达式格式有误，请检查 Karousel 配置"
         flags: Notification.Persistent
         urgency: Notification.HighUrgency
     }
@@ -31,7 +31,7 @@ Item {
         componentName: "plasma_workspace"
         eventId: "notification"
         title: "Karousel"
-        text: "Your Window Rules JSON is malformed, please review your Karousel configuration"
+        text: "窗口规则 JSON 格式有误，请检查 Karousel 配置"
         flags: Notification.Persistent
         urgency: Notification.HighUrgency
     }
@@ -41,7 +41,7 @@ Item {
         componentName: "plasma_workspace"
         eventId: "notification"
         title: "Karousel"
-        text: "Your preset widths are malformed, please review your Karousel configuration"
+        text: "预设宽度格式有误，请检查 Karousel 配置"
         flags: Notification.Persistent
         urgency: Notification.HighUrgency
     }
