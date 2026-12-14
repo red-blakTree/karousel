@@ -56,12 +56,16 @@ class MockWorkspace {
     public removeWindow(window: MockKwinClient) {
         this.activeWindow = null;
         runReorder(
+            () => {
+                if (this.activeWindow === null) {
+                    mockQmlTimerEnabled = false;
+                    activateRandomWindowOnDesktop(this.currentDesktop);
+                    mockQmlTimerEnabled = true;
+                };
+            },
             () => this.windows.splice(this.windows.indexOf(window), 1),
             () => this.windowRemoved.fire(window),
         );
-        if (this.activeWindow === null) {
-            activateRandomWindowOnDesktop(this.currentDesktop);
-        };
     }
 
     public moveWindow(window: MockKwinClient, ...deltas: QmlPoint[]) {
@@ -139,7 +143,33 @@ class MockWorkspace {
     }
 
     public set activeWindow(activeWindow: KwinClient|null) {
+        if (activeWindow === this._activeWindow && Math.random() < 0.5) {
+            // nothing to do, but let's still sometimes re-activate the same window
+            return;
+        }
+        const oldActiveWindow = this._activeWindow;
         this._activeWindow = activeWindow;
         this.windowActivated.fire(activeWindow);
+        if (activeWindow !== oldActiveWindow) {
+            (oldActiveWindow as MockKwinClient|null)?.onActivationChanged();
+            (activeWindow as MockKwinClient|null)?.onActivationChanged();
+            this.commitClients();
+        }
+    }
+
+    private commitClients() {
+        const maxIterations = 1000;
+        for (let i = 0; i < maxIterations; i++) {
+            let committed = false;
+            for (const client of this.windows) {
+                if (client.commit()) {
+                    committed = true;
+                }
+            }
+            if (!committed) {
+                return;
+            }
+        }
+        Assert.assert(false, { message: "Clients keep getting reconfigured" });
     }
 }
